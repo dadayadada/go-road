@@ -1,29 +1,30 @@
 package main
+
 import (
 	"fmt"
-	"os"
 	"math"
+	"os"
 )
 
-func errChecks(err error ,n int64) {
+func errChecks(err error, n int64) {
 	if err != nil {
-        fmt.Println("Не удалось прочитать целое число:", err)
-        os.Exit(1)
-    }else if n < 1{
+		fmt.Println("Не удалось прочитать целое число:", err)
+		os.Exit(1)
+	} else if n < 1 {
 		fmt.Println("Ты че тигр,<=0 нельзя!")
-		os.Exit(0)
+		os.Exit(1)
 	}
-	
+
 }
 
-func main(){
+func main() {
 	var n int64
 	fmt.Println("вводи скока чисел,но больше 0!")
 	_, err := fmt.Scan(&n)
-	errChecks(err,n)
-	
+	errChecks(err, n)
+
 	var min int64 = math.MaxInt64
-	var max int64
+	var max int64 = math.MinInt64
 	var sum int64
 	var odd int64
 	var even int64
@@ -32,14 +33,17 @@ func main(){
 	for i := 0; int64(i) < n; i++ {
 		var number int64
 		_, err := fmt.Scan(&number)
-		errChecks(err,number)
-		if number < min{
+		if err != nil {
+			fmt.Println("Не удалось прочитать целое число:", err)
+			os.Exit(1)
+		}
+		if number < min {
 			min = number
 		}
-		if number > max{
+		if number > max {
 			max = number
 		}
-		if number % 2 != 0 {
+		if number%2 != 0 {
 			odd++
 		} else {
 			even++
@@ -48,10 +52,7 @@ func main(){
 
 	}
 
-	fmt.Println("Максимум",max,"\nМинимум",min,"\nСумма",sum,"\nЧетных",even,"\nНечетных",odd)
-	
-	
-
+	fmt.Println("Максимум", max, "\nМинимум", min, "\nСумма", sum, "\nЧетных", even, "\nНечетных", odd)
 
 	var code int
 
@@ -76,5 +77,5 @@ func main(){
 	default:
 		fmt.Println("5xx — ошибка сервера")
 	}
-	
+
 }
