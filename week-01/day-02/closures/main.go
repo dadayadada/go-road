@@ -5,13 +5,13 @@ import (
 )
 
 func NewRunningAvg() func(int64) float64 {
-	var sum int64
+	var sum float64
 	var count int64
 	return func(x int64) float64 {
-		sum += x
+		sum += float64(x)
 		count++
 
-		return float64(sum) / float64(count)
+		return sum / float64(count)
 	}
 }
 
@@ -66,12 +66,10 @@ func main() {
 	fmt.Println(q(0))
 	fmt.Println(q(6))
 	fmt.Println(q(1))
-	fmt.Println(q(-13),\n\n)
-
+	fmt.Println(q(-13))
 
 	fmt.Println(ClampSum(0, 10, -5, 3, 15, 7))
 	fmt.Println(ClampSum(0, 10))
 	fmt.Println(ClampSum(-5, 5, -100, 100))
 
-	
 }
